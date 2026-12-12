@@ -70,7 +70,7 @@ export default function LivePage() {
   const { data: sessions, isLoading } = useSWR<ParsedSession[]>(
     "/api/sessions/live",
     fetcher,
-    { refreshInterval: 2000 },
+    { refreshInterval: Number(process.env.NEXT_PUBLIC_LIVE_REFRESH_MS) || 2000 },
   );
 
   if (isLoading) {
