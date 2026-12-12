@@ -9,14 +9,15 @@ export async function GET(request: NextRequest) {
   const model = searchParams.get("model") ?? undefined;
   const from = searchParams.get("from") ?? undefined;
   const to = searchParams.get("to") ?? undefined;
+  const limit = Number(searchParams.get("limit")) || undefined;
 
   let lines = await getCachedLines();
 
   if (project) lines = lines.filter((l) => l.project === project);
-  if (model) lines = lines.filter((l) => l.model.includes(model));
+  if (model) lines = lines.filter((l) => l.model === model);
   if (from) lines = lines.filter((l) => l.timestamp >= from);
   if (to) lines = lines.filter((l) => l.timestamp <= to);
 
   const sessions = groupBySession(lines);
-  return NextResponse.json(sessions);
+  return NextResponse.json(limit ? sessions.slice(0, limit) : sessions);
 }
